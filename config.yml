@@ -1,0 +1,6 @@
+server:
+  appName: oapi-codegen
+  port: 3001
+otel:
+  uri: http://localhost:4318
+  serviceName: oapi-codegen-service

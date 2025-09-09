@@ -1,0 +1,135 @@
+openapi: "3.0.0"
+info:
+  version: 1.0.0
+  x-go-package: "github.com/oapi-codegen/runtime"
+  title: Oapi Codegen Golang Fiber
+  license:
+    name: MIT
+  x-oapi-codegen-middlewares:
+    - Middleware
+
+servers:
+  - url: http://localhost
+paths:
+  /api/v1.0/check:
+    get:
+      summary: Check
+      operationId: check
+      responses:
+        "200":
+          description: Health check
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GlobalResponses"
+  /api/v1.0/payment:
+    post:
+      summary: Generate payment
+      operationId: gen-payment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PyamentRequest"
+      responses:
+        '201':
+          description: Generate payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResponse"
+              
+components:
+  schemas:
+    PyamentRequest:
+      type: object
+      x-go-type-skip-optional-pointer: true
+      required:
+        - transactionId
+      properties:
+        transactionId:
+          type: string
+          example: trx-0000001
+          x-go-type-skip-optional-pointer: true
+    PaymentResponse:
+      type: object
+      x-go-type-skip-optional-pointer: true
+      required:
+        - responseCode
+        - responseMessage
+        - data
+      properties:
+        responseCode:
+          type: string
+          example: 0100201
+          x-go-type-skip-optional-pointer: true
+        responseMessage:
+          type: string
+          example: generate transaction success
+          x-go-type-skip-optional-pointer: true
+        data:
+          type: object
+          required:
+            - paymentId
+            - originalRefId
+          properties:
+            paymentId:
+              type: string
+              example: trx-0000001
+              x-go-type-skip-optional-pointer: true
+            originalRefId:
+              type: string
+              example: trx-0000001
+              x-go-type-skip-optional-pointer: true
+    GlobalResponses:
+      type: object
+      x-go-type-skip-optional-pointer: true
+      required:
+        - responseCode
+        - responseMessage
+      properties:
+        responseCode:
+          type: string
+          x-go-type-skip-optional-pointer: true
+        responseMessage:
+          type: string
+          x-go-type-skip-optional-pointer: true
+    GeneralErrorResponse:
+     type: object
+     x-go-type-skip-optional-pointer: true
+     required:
+      - responseCode
+      - responseMessage
+      - errors
+     properties:
+      responseCode:
+        type: string
+        x-go-type-skip-optional-pointer: true
+      responseMessage:
+        type: string
+        x-go-type-skip-optional-pointer: true
+      errors: 
+       type: array
+       items: 
+         $ref: "#/components/schemas/Error"
+       x-go-type-skip-optional-pointer: true
+    Error:
+     type: object
+     x-go-type-skip-optional-pointer: true
+     required:
+      - serviceKey
+      - message
+      - tag
+     properties:
+       serviceKey:
+         type: string
+         example: '01'
+         x-go-type-skip-optional-pointer: true
+       message:
+        type: string
+        example: transaction id not found
+        x-go-type-skip-optional-pointer: true
+       tag:
+        type: string
+        example: internal
+        x-go-type-skip-optional-pointer: true
